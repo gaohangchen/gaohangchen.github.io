@@ -1,0 +1,8 @@
+Paper figures reproduced from CC BY 4.0 arXiv versions.
+License: https://creativecommons.org/licenses/by/4.0/
+
+sidecar-architecture.png: Gaohang Chen, Lili Ju, and Zhonghua Qiao. A Structure-Preserving Framework for Solving Parabolic Partial Differential Equations with Neural Networks. Figure 1, page 8, https://arxiv.org/abs/2504.10273
+adaptive-coordinate-architecture.png: Chaoyu Liu, Zhonghao Li, Gaohang Chen, Zakhar Shumaylov, Zhongying Deng, Qian Zhang, Zhonghua Qiao, and Carola-Bibiane Schönlieb. Adaptive Coordinate Transforms for Neural Operators. Figure 1, page 4, https://arxiv.org/abs/2605.06203
+permutation-construction.png: Yongqiang Cai, Gaohang Chen, and Zhonghua Qiao. Neural Networks Trained by Weight Permutation are Universal Approximators. Figure 1, page 8, https://arxiv.org/abs/2407.01033
+
+The figures were rasterized and cropped from their PDF pages. Graph data and labels are unchanged.

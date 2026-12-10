@@ -1,0 +1,11 @@
+Rice Paper
+Creator: Atle Mo
+Source: https://www.toptal.com/designers/subtlepatterns/rice-paper/
+Original image: https://www.toptal.com/designers/subtlepatterns/uploads/ricepaper.png
+License: Creative Commons Attribution-ShareAlike 3.0 Unported
+https://creativecommons.org/licenses/by-sa/3.0/
+License statement: https://github.com/atlemo/SubtlePatterns/blob/gh-pages/README.md
+Subtle Patterns © 2017 Toptal.
+
+The downloaded PNG is unmodified. CSS displays the texture at reduced opacity with brightness adjustment.
+The texture remains available under CC BY-SA 3.0.
