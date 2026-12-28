@@ -22,6 +22,34 @@ languageButton.addEventListener('click',() => setLanguage(language === 'en' ? 'z
 setLanguage(language);
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// Preview the first chevron once per section, as its summary comes into view.
+if (!reducedMotion.matches && 'IntersectionObserver' in window && Element.prototype.animate) {
+  const groups = '#publications, #collaborations';
+  const cueObserver = new IntersectionObserver(entries => {
+    for (const {target, intersectionRatio} of entries) {
+      if (intersectionRatio < .6) continue;
+      cueObserver.unobserve(target);
+      const section = target.closest(groups);
+      if (reducedMotion.matches || section.querySelector('.work-disclosure[open]')) continue;
+
+      const cue = target.querySelector('.work-indicator').animate(
+        [
+          { transform: 'none' },
+          { transform: 'translateY(2px) rotate(-30deg)' },
+          { transform: 'none' }
+        ],
+        { duration: 720, easing: 'ease-in-out' }
+      );
+      target.addEventListener('click', () => cue.cancel(), { once: true });
+    }
+  }, { threshold: .6 });
+  document.querySelectorAll(groups).forEach(section => {
+    const firstSummary = section.querySelector('.work-disclosure > summary');
+    if (firstSummary) cueObserver.observe(firstSummary);
+  });
+}
+
 document.querySelectorAll('.work-disclosure').forEach(details => {
   const summary = details.querySelector('summary');
   const content = details.querySelector('.work-content');
