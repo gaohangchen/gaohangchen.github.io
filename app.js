@@ -23,25 +23,30 @@ setLanguage(language);
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-// Preview the first chevron once per section, as its summary comes into view.
-if (!reducedMotion.matches && 'IntersectionObserver' in window && Element.prototype.animate) {
+const chevronCues = new WeakMap();
+function previewChevron(summary) {
+  if (reducedMotion.matches || !summary.animate || summary.parentElement.open) return;
+  if (chevronCues.get(summary)?.playState === 'running') return;
+
+  const tilt = 'translateY(3px) rotate(-65deg)';
+  const cue = summary.querySelector('.work-indicator').animate([
+    { transform: 'none' },
+    { transform: tilt, offset: .44 },
+    { transform: tilt, offset: .56 },
+    { transform: 'none' }
+  ], { duration: 720, easing: 'ease-in-out' });
+  chevronCues.set(summary, cue);
+}
+
+// On touch screens the first chevron can also hint at the interaction on arrival.
+if (!reducedMotion.matches && 'IntersectionObserver' in window) {
   const groups = '#publications, #collaborations';
   const cueObserver = new IntersectionObserver(entries => {
     for (const {target, intersectionRatio} of entries) {
       if (intersectionRatio < .6) continue;
       cueObserver.unobserve(target);
       const section = target.closest(groups);
-      if (reducedMotion.matches || section.querySelector('.work-disclosure[open]')) continue;
-
-      const cue = target.querySelector('.work-indicator').animate(
-        [
-          { transform: 'none' },
-          { transform: 'translateY(2px) rotate(-30deg)' },
-          { transform: 'none' }
-        ],
-        { duration: 720, easing: 'ease-in-out' }
-      );
-      target.addEventListener('click', () => cue.cancel(), { once: true });
+      if (!section.querySelector('.work-disclosure[open]')) previewChevron(target);
     }
   }, { threshold: .6 });
   document.querySelectorAll(groups).forEach(section => {
@@ -55,7 +60,12 @@ document.querySelectorAll('.work-disclosure').forEach(details => {
   const content = details.querySelector('.work-content');
   let animation;
 
+  summary.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') previewChevron(summary);
+  });
+
   summary.addEventListener('click', event => {
+    chevronCues.get(summary)?.cancel();
     if (reducedMotion.matches || !content.animate) return;
     event.preventDefault();
 
