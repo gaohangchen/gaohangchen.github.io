@@ -23,19 +23,26 @@ setLanguage(language);
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-const chevronCues = new WeakMap();
+const disclosureDuration = 260;
+const chevronAnimations = new WeakMap();
+
+function animateChevron(indicator, frames, duration) {
+  const motion = indicator.animate(frames, { duration, easing: 'ease-in-out' });
+  chevronAnimations.set(indicator, motion);
+}
+
 function previewChevron(summary) {
-  if (reducedMotion.matches || !summary.animate || summary.parentElement.open) return;
-  if (chevronCues.get(summary)?.playState === 'running') return;
+  const indicator = summary.querySelector('.work-indicator');
+  if (reducedMotion.matches || !indicator.animate || summary.parentElement.open) return;
+  if (chevronAnimations.get(indicator)?.playState === 'running') return;
 
   const tilt = 'translateY(3px) rotate(-65deg)';
-  const cue = summary.querySelector('.work-indicator').animate([
+  animateChevron(indicator, [
     { transform: 'none' },
     { transform: tilt, offset: .44 },
     { transform: tilt, offset: .56 },
     { transform: 'none' }
-  ], { duration: 720, easing: 'ease-in-out' });
-  chevronCues.set(summary, cue);
+  ], 440);
 }
 
 // On touch screens the first chevron can also hint at the interaction on arrival.
@@ -58,6 +65,7 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window) {
 document.querySelectorAll('.work-disclosure').forEach(details => {
   const summary = details.querySelector('summary');
   const content = details.querySelector('.work-content');
+  const indicator = summary.querySelector('.work-indicator');
   let animation;
 
   summary.addEventListener('pointerenter', event => {
@@ -65,28 +73,31 @@ document.querySelectorAll('.work-disclosure').forEach(details => {
   });
 
   summary.addEventListener('click', event => {
-    chevronCues.get(summary)?.cancel();
+    // Capture the visible angle and offset before interrupting a cue or a toggle.
+    const from = getComputedStyle(indicator).transform;
+    chevronAnimations.get(indicator)?.cancel();
     if (reducedMotion.matches || !content.animate) return;
     event.preventDefault();
 
-    // Reverse from the current height if the reader clicks again mid-transition.
+    // Keep the disclosure open until closing finishes. CSS defines the target angle.
+    const closing = animation ? !details.classList.contains('closing') : details.open;
+    details.classList.toggle('closing', closing);
+    details.open = true;
+    const to = getComputedStyle(indicator).transform;
+    animateChevron(indicator, [{ transform: from }, { transform: to }], disclosureDuration);
+
     if (animation) {
-      details.classList.toggle('closing');
       animation.reverse();
       return;
     }
 
-    // Keep the native disclosure open while its contents slide closed.
-    const closing = details.open;
-    details.classList.toggle('closing', closing);
-    details.open = true;
     const height = content.getBoundingClientRect().height;
     const paddingTop = getComputedStyle(content).paddingTop;
     animation = content.animate([
       { height: '0px', paddingTop: '0px', opacity: 0, overflow: 'hidden' },
       { height: height + 'px', paddingTop, opacity: 1, overflow: 'hidden' }
     ], {
-      duration: 260,
+      duration: disclosureDuration,
       easing: 'ease-in-out',
       direction: closing ? 'reverse' : 'normal'
     });
