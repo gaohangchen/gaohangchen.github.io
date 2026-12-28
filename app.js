@@ -61,7 +61,7 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window) {
       if (intersectionRatio < .6) continue;
       cueObserver.unobserve(target);
       const section = target.closest(groups);
-      if (!section.querySelector('.work-disclosure[open]')) previewChevron(target);
+      if (!target.matches(':hover') && !section.querySelector('.work-disclosure[open]')) previewChevron(target);
     }
   }, { threshold: .6 });
   document.querySelectorAll(groups).forEach(section => {
@@ -76,8 +76,9 @@ document.querySelectorAll('.work-disclosure').forEach(details => {
   const indicator = summary.querySelector('.work-indicator');
   let animation;
 
-  summary.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') previewChevron(summary);
+  // Start the cue only after the text settles, never on the return trip.
+  summary.querySelector('.work-summary-text').addEventListener('transitionend', event => {
+    if (event.propertyName === 'translate' && summary.matches(':hover')) previewChevron(summary);
   });
 
   summary.addEventListener('click', event => {

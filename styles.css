@@ -145,9 +145,9 @@ body::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
   .work-disclosure>summary:hover :is(.work-name,.industry-work-name,.work-indicator){color:var(--blue)}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
-  /* Keep the hit area stationary and the chevron's rotation independent. */
-  .work-disclosure>summary>:is(.work-summary-text,.work-indicator){transition:translate .2s ease-out,color .18s ease}
-  .work-disclosure>summary:hover>:is(.work-summary-text,.work-indicator){translate:0 -2px}
+  /* Only the text slides. Keep the click target and chevron anchored. */
+  .work-disclosure>summary>.work-summary-text{transition:translate .2s ease-out}
+  .work-disclosure>summary:hover>.work-summary-text{translate:-3px 0}
 }
 .work-content{padding-top:19px}
 .publication-meta{max-width:710px;margin-bottom:22px}
