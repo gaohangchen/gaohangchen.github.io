@@ -135,14 +135,31 @@ body::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
 .work-summary-text{display:block;flex:1;min-width:0}
 .paper .work-name{display:block;font-size:18px;line-height:27px;font-weight:500;letter-spacing:-.012em;margin:0;max-width:710px;color:var(--ink);text-wrap:pretty}
 
-.work-indicator{display:grid;place-items:center;align-self:start;margin-top:6px;width:14px;height:14px;color:var(--muted);transition:color .18s ease}
+.work-indicator{display:grid;place-items:center;align-self:start;margin-top:6px;width:14px;height:14px;border-radius:50%;color:var(--muted);transition:color .18s ease,background-color .18s ease,box-shadow .18s ease}
 .work-indicator::before{content:'';width:7px;height:7px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateX(2.5px) rotate(45deg)}
 .work-disclosure[open]:not(.closing)>summary .work-indicator{transform:rotate(-90deg)}
 .work-disclosure>summary :is(.work-name,.industry-work-name){transition:color .18s ease}
 .work-disclosure[open]>summary .work-indicator,
 .work-disclosure>summary:focus-visible :is(.work-name,.industry-work-name,.work-indicator){color:var(--blue)}
 @media(hover:hover){
-  .work-disclosure>summary:hover :is(.work-name,.industry-work-name,.work-indicator){color:var(--blue)}
+  .work-disclosure>summary{position:relative;isolation:isolate}
+  .work-disclosure>summary::before{
+    content:'';
+    position:absolute;
+    inset:-10px -12px;
+    z-index:-1;
+    pointer-events:none;
+    background:rgb(0 98 132 / 6%);
+    opacity:0;
+    transition:opacity .18s ease;
+  }
+  .work-disclosure>summary:hover::before{opacity:1}
+  .work-disclosure>summary:hover :is(.work-name,.industry-work-name){color:var(--blue)}
+  .work-disclosure>summary:hover .work-indicator{
+    color:var(--paper);
+    background-color:var(--blue);
+    box-shadow:0 0 0 5px var(--blue);
+  }
 }
 .work-content{padding-top:19px}
 .publication-meta{max-width:710px;margin-bottom:22px}
