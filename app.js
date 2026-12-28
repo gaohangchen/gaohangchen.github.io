@@ -25,6 +25,8 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const disclosureDuration = 260;
 const chevronAnimations = new WeakMap();
+// Both sections share the cue only until the first expansion on this page.
+let hasOpenedWork = false;
 
 function animateChevron(indicator, frames, duration) {
   // Ease each leg separately so the chevron slows at each change of direction.
@@ -37,7 +39,7 @@ function animateChevron(indicator, frames, duration) {
 
 function previewChevron(summary) {
   const indicator = summary.querySelector('.work-indicator');
-  if (reducedMotion.matches || !indicator.animate || summary.parentElement.open) return;
+  if (hasOpenedWork || reducedMotion.matches || !indicator.animate || summary.parentElement.open) return;
   if (chevronAnimations.get(indicator)?.playState === 'running') return;
 
   const tilt = 'translateY(3px) rotate(-65deg)';
@@ -53,21 +55,14 @@ function previewChevron(summary) {
   ], 720);
 }
 
-// On touch screens the first chevron can also hint at the interaction on arrival.
-if (!reducedMotion.matches && 'IntersectionObserver' in window) {
-  const groups = '#publications, #collaborations';
-  const cueObserver = new IntersectionObserver(entries => {
-    for (const {target, intersectionRatio} of entries) {
-      if (intersectionRatio < .6) continue;
-      cueObserver.unobserve(target);
-      const section = target.closest(groups);
-      if (!target.matches(':hover') && !section.querySelector('.work-disclosure[open]')) previewChevron(target);
-    }
-  }, { threshold: .6 });
-  document.querySelectorAll(groups).forEach(section => {
-    const firstSummary = section.querySelector('.work-disclosure > summary');
-    if (firstSummary) cueObserver.observe(firstSummary);
-  });
+function returnChevron(indicator) {
+  const cue = chevronAnimations.get(indicator);
+  if (cue?.playState !== 'running') return;
+  const from = getComputedStyle(indicator).transform;
+  cue.cancel();
+  if (!reducedMotion.matches) {
+    animateChevron(indicator, [{ transform: from }, { transform: 'none' }], 150);
+  }
 }
 
 document.querySelectorAll('.work-disclosure').forEach(details => {
@@ -82,14 +77,11 @@ document.querySelectorAll('.work-disclosure').forEach(details => {
   });
 
   summary.addEventListener('pointerleave', event => {
-    const cue = chevronAnimations.get(indicator);
-    if (event.pointerType !== 'mouse' || details.open || cue?.playState !== 'running') return;
+    if (event.pointerType === 'mouse' && !details.open) returnChevron(indicator);
+  });
 
-    const from = getComputedStyle(indicator).transform;
-    cue.cancel();
-    if (!reducedMotion.matches) {
-      animateChevron(indicator, [{ transform: from }, { transform: 'none' }], 150);
-    }
+  details.addEventListener('toggle', () => {
+    if (details.open) hasOpenedWork = true;
   });
 
   summary.addEventListener('click', event => {
