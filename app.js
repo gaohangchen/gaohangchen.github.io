@@ -20,6 +20,46 @@ function setLanguage(next) {
 }
 languageButton.addEventListener('click',() => setLanguage(language === 'en' ? 'zh' : 'en'));
 setLanguage(language);
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('.work-disclosure').forEach(details => {
+  const summary = details.querySelector('summary');
+  const content = details.querySelector('.work-content');
+  let animation;
+
+  summary.addEventListener('click', event => {
+    if (reducedMotion.matches || !content.animate) return;
+    event.preventDefault();
+
+    // Reverse from the current height if the reader clicks again mid-transition.
+    if (animation) {
+      details.classList.toggle('closing');
+      animation.reverse();
+      return;
+    }
+
+    // Keep the native disclosure open while its contents slide closed.
+    const closing = details.open;
+    details.classList.toggle('closing', closing);
+    details.open = true;
+    const height = content.getBoundingClientRect().height;
+    const paddingTop = getComputedStyle(content).paddingTop;
+    animation = content.animate([
+      { height: '0px', paddingTop: '0px', opacity: 0, overflow: 'hidden' },
+      { height: height + 'px', paddingTop, opacity: 1, overflow: 'hidden' }
+    ], {
+      duration: 260,
+      easing: 'ease-in-out',
+      direction: closing ? 'reverse' : 'normal'
+    });
+    animation.onfinish = () => {
+      details.open = !details.classList.contains('closing');
+      details.classList.remove('closing');
+      animation = null;
+    };
+  });
+});
+
 const citations = {
   sidecar: `@article{chen2026structure,
   title = {A Structure-Informed Framework for Solving Time-Dependent Partial Differential Equations with Neural Networks},
