@@ -3,7 +3,7 @@
 :root{--paper:#fcfaf2;--ink:#192c3a;--muted:#657580;--line:#dce3e5;--rule:#8a9da7;--blue:#006284;--date-width:54px;--date-gap:18px;--gutter:calc(var(--date-width) + var(--date-gap));--sans:'Helvetica Now Text','Helvetica Now','Helvetica Neue',Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif;--serif:'Libre Baskerville',Baskerville,'Songti SC',serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.7 var(--sans);-webkit-font-smoothing:antialiased;font-kerning:normal;font-synthesis:none;text-rendering:optimizeLegibility}
+body{position:relative;min-height:100vh;margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.7 var(--sans);-webkit-font-smoothing:antialiased;font-kerning:normal;font-synthesis:none;text-rendering:optimizeLegibility}
 body:has(dialog[open]){overflow:hidden}
 a{color:var(--blue);text-decoration:none;text-underline-offset:4px;text-decoration-thickness:1px}
 a:hover{text-decoration:underline}
@@ -61,6 +61,7 @@ h1{font:400 42px/1.2 var(--serif);letter-spacing:-.032em;margin:0 0 20px}
 .paper h3 a:hover{color:var(--blue);text-decoration:none}
 .authors{font-size:12.5px;line-height:20px;color:var(--muted);margin:0 0 2px;max-width:710px}
 .authors strong{font-weight:500;color:var(--ink)}
+.authors sup{font-size:.8em;line-height:0}
 .authors .author-name,.authors strong,.page-range{white-space:nowrap}
 .venue{font-size:12.5px;line-height:20px;color:var(--muted);margin:0}
 .paper-links{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;margin-top:12px;font-size:12px;line-height:20px}
@@ -103,7 +104,7 @@ pre{font:11px/1.8 monospace;overflow:auto;white-space:pre-wrap;overflow-wrap:any
    https://www.toptal.com/designers/subtlepatterns/rice-paper/
    https://creativecommons.org/licenses/by-sa/3.0/
    Original PNG unchanged; CSS brightness and opacity soften the scanned texture. */
-body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url('assets/rice-paper-atle-mo.png');background-size:500px 500px;filter:brightness(1.04);mix-blend-mode:multiply;opacity:.4}
+body::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background-image:url('assets/rice-paper-atle-mo.png');background-size:500px 500px;filter:brightness(1.04);mix-blend-mode:multiply;opacity:.4}
 .page{position:relative;z-index:1}
 .research-work{scroll-margin-top:28px;padding-bottom:36px}
 .research-work+.research-work{padding-top:36px}
