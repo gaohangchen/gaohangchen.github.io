@@ -81,6 +81,17 @@ document.querySelectorAll('.work-disclosure').forEach(details => {
     if (event.propertyName === 'translate' && summary.matches(':hover')) previewChevron(summary);
   });
 
+  summary.addEventListener('pointerleave', event => {
+    const cue = chevronAnimations.get(indicator);
+    if (event.pointerType !== 'mouse' || details.open || cue?.playState !== 'running') return;
+
+    const from = getComputedStyle(indicator).transform;
+    cue.cancel();
+    if (!reducedMotion.matches) {
+      animateChevron(indicator, [{ transform: from }, { transform: 'none' }], 150);
+    }
+  });
+
   summary.addEventListener('click', event => {
     // Capture the visible angle and offset before interrupting a cue or a toggle.
     const from = getComputedStyle(indicator).transform;

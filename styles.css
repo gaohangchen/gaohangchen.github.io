@@ -31,7 +31,7 @@ h1{font:400 42px/1.2 var(--serif);letter-spacing:-.032em;margin:0 0 20px}
   column-gap: var(--date-gap);
 }
 .year-group {
-  padding-top: 24px;
+  --year-padding: 24px;
 }
 .year-papers {
   min-width: 0;
@@ -39,6 +39,7 @@ h1{font:400 42px/1.2 var(--serif);letter-spacing:-.032em;margin:0 0 20px}
 .year-group + .year-group { border-top: 1px solid var(--line); }
 .year {
   margin: 0;
+  padding-top: var(--year-padding);
   color: var(--blue);
   font-size: 13px;
   font-weight: 500;
@@ -79,7 +80,7 @@ pre{font:11px/1.8 monospace;overflow:auto;white-space:pre-wrap;overflow-wrap:any
 .status{position:fixed;bottom:22px;left:50%;transform:translate(-50%,8px);background:var(--ink);color:var(--paper);border-radius:2px;font-size:12px;padding:8px 17px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:30}
 .status.visible{opacity:1;transform:translate(-50%,0)}
 @media(min-width:1440px){.page{padding-top:64px}.profile{padding-top:24px}}
-@media(max-width:760px){:root{--gutter:0px}.page{width:calc(100% - 48px);padding-top:24px}.profile{padding-top:20px}.language-toggle{font-size:11px}h1{font-size:33px;line-height:1.25;letter-spacing:-.028em;margin-bottom:20px}.position{font-size:13px;line-height:22px}.affiliation{font-size:12px;line-height:20px}.profile-links{font-size:11px;gap:8px 22px;margin-top:16px}.email{flex-basis:100%}.thesis-link{font-size:11px;margin-top:12px}.publications>h2,.cv-section>h2{font-size:22px;line-height:32px;padding:16px 0 12px}.year-group{grid-template-columns:34px minmax(0,1fr);column-gap:12px;padding-top:20px}.year{font-size:12px;line-height:25px}.paper h3{font-size:17px;line-height:25px;letter-spacing:-.012em;margin-bottom:12px}.paper{padding-bottom:28px}.paper+.paper{padding-top:28px}.paper-links{font-size:12px;gap:8px 22px;margin-top:12px}.paper-links button{font-size:12px}.authors,.venue{font-size:12px;line-height:20px}footer{padding:20px 0 32px}dialog{padding:20px}}
+@media(max-width:760px){:root{--gutter:0px}.page{width:calc(100% - 48px);padding-top:24px}.profile{padding-top:20px}.language-toggle{font-size:11px}h1{font-size:33px;line-height:1.25;letter-spacing:-.028em;margin-bottom:20px}.position{font-size:13px;line-height:22px}.affiliation{font-size:12px;line-height:20px}.profile-links{font-size:11px;gap:8px 22px;margin-top:16px}.email{flex-basis:100%}.thesis-link{font-size:11px;margin-top:12px}.publications>h2,.cv-section>h2{font-size:22px;line-height:32px;padding:16px 0 12px}.year-group{--date-width:34px;--date-gap:12px;--year-padding:20px;grid-template-columns:var(--date-width) minmax(0,1fr);column-gap:var(--date-gap)}.year{font-size:12px;line-height:25px}.paper h3{font-size:17px;line-height:25px;letter-spacing:-.012em;margin-bottom:12px}.paper{padding-bottom:28px}.paper+.paper{padding-top:28px}.paper-links{font-size:12px;gap:8px 22px;margin-top:12px}.paper-links button{font-size:12px}.authors,.venue{font-size:12px;line-height:20px}footer{padding:20px 0 32px}dialog{padding:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 /* Keep dates close to the entries they describe. */
@@ -124,12 +125,17 @@ body::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
 @media(max-width:760px){.research-index{font-size:11px;gap:8px 17px;margin-top:18px}.paper .work-name{font-size:21px;line-height:28px}.work-deck{font-size:13px;line-height:22px;margin-bottom:18px}.story-row,.industry-work .story-row{grid-template-columns:1fr;row-gap:1px}.story-row dt{font-size:13px;line-height:23px;letter-spacing:0}.story-row dd{font-size:13px;line-height:23px}.work-story{gap:13px}.research-work{padding-bottom:30px}.research-work+.research-work{padding-top:30px}.research-work>.paper-links{margin-top:20px}.industry-work .industry-work-name{font-size:17px;line-height:25px}.project-partner{font-size:11px;line-height:20px;margin:3px 0 16px}}
 
 /* Each paper is one disclosure: citation, research narrative and resource links. */
+.paper.research-work,.industry-work{position:relative;isolation:isolate}
 .paper.research-work{padding-bottom:22px}
+.paper.research-work:first-child{padding-top:var(--year-padding)}
 .paper.research-work + .research-work {
   border-top: 1px solid var(--line);
   padding-top: 22px;
 }
 .work-disclosure>summary{display:grid;grid-template-columns:minmax(0,1fr) 14px;align-items:start;gap:18px;min-height:44px;cursor:pointer;list-style:none}
+/* Include the top rule in the hit area; keep the details content above it. */
+.work-disclosure>summary::before{content:'';position:absolute;inset:-1px 0 0;z-index:-1}
+.research-work summary::before{left:calc(0px - var(--date-width) - var(--date-gap))}
 .work-disclosure>summary::-webkit-details-marker{display:none}
 .work-disclosure>summary:focus-visible{outline:2px solid var(--blue);outline-offset:7px}
 .work-summary-text{display:block;flex:1;min-width:0}
@@ -178,12 +184,14 @@ body::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
 @media(max-width:760px){.work-figure>a{padding:8px;transform:none!important}.work-figure figcaption{margin-top:11px}}
 
 /* Industry projects share publication dates and disclosure controls. */
-.industry-work .period { line-height: 26px; }
+.industry-work .period { line-height: 26px; pointer-events: none; }
 .industry-work>.cv-details{max-width:none}
 .industry-disclosure .industry-work-name{display:block;text-wrap:pretty}
 .industry-disclosure .project-partner{display:block;margin:4px 0 0}
-.industry-work+.industry-work{margin-top:22px;border-top:1px solid var(--line);padding-top:22px}
-@media(max-width:760px){.industry-work+.industry-work{margin-top:20px;padding-top:20px}}
+.industry-work{--project-gap:22px}
+.industry-work:not(:last-child){padding-bottom:var(--project-gap)}
+.industry-work+.industry-work{border-top:1px solid var(--line);padding-top:var(--project-gap)}
+@media(max-width:760px){.industry-work{--project-gap:20px}}
 
 /* Align the language control with the name in a shared heading row. */
 .profile-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:20px}
