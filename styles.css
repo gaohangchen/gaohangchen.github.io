@@ -11,15 +11,15 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:5px}
 ::selection{background:#d6e8f0}
 .page{width:min(920px,calc(100% - 112px));margin:0 auto;padding-top:48px}
-.page::before{content:'';display:block;height:1px;background:var(--rule)}
-.profile{position:relative;padding:56px 0 0 var(--gutter)}
+
+.profile{position:relative;padding:24px 0 0 var(--gutter)}
 .language-toggle{flex:0 0 auto;color:var(--muted);font-size:11px;line-height:20px;min-width:30px;min-height:24px;text-align:right}
 .language-toggle:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
 h1{font:400 42px/1.2 var(--serif);letter-spacing:-.032em;margin:0 0 20px}
 .position{margin:0 0 4px;font-size:14px;line-height:22px;color:var(--ink)}
 .affiliation{margin:0;font-size:13px;line-height:20px;color:var(--muted)}
 .affiliation a{color:inherit}
-.profile-links{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 24px;margin-top:24px;font-size:12px;line-height:20px}
+.profile-links{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 24px;width:fit-content;max-width:100%;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;line-height:20px}
 .profile-links a,.paper-links a,.paper-links button,.thesis-link{text-decoration-line:underline;text-decoration-thickness:1px;text-decoration-color:#bdcdd5;text-underline-offset:4px}
 .profile-links a:hover,.paper-links a:hover,.paper-links button:hover,.thesis-link:hover{text-decoration-color:currentColor}
 .bio{padding:36px 0 52px;margin-left:var(--gutter);max-width:656px}
@@ -79,8 +79,8 @@ pre{font:11px/1.8 monospace;overflow:auto;white-space:pre-wrap;overflow-wrap:any
 .copy-button{font-size:12px;color:var(--blue);border-bottom:1px solid #bdcdd5;padding-bottom:2px}
 .status{position:fixed;bottom:22px;left:50%;transform:translate(-50%,8px);background:var(--ink);color:var(--paper);border-radius:2px;font-size:12px;padding:8px 17px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:30}
 .status.visible{opacity:1;transform:translate(-50%,0)}
-@media(min-width:1440px){.page{padding-top:64px}.profile{padding-top:64px}.bio{padding-bottom:60px}}
-@media(max-width:760px){:root{--gutter:0px}.page{width:calc(100% - 48px);padding-top:24px}.profile{padding-top:44px}.language-toggle{font-size:11px}h1{font-size:33px;line-height:1.25;letter-spacing:-.028em;margin-bottom:20px}.position{font-size:13px;line-height:22px}.affiliation{font-size:12px;line-height:20px}.profile-links{font-size:11px;gap:8px 22px;margin-top:20px}.email{flex-basis:100%}.bio{padding:28px 0 44px;max-width:none}.bio p{font-size:14px;line-height:25px;letter-spacing:0}.thesis-link{font-size:11px;margin-top:12px}.publications>h2,.cv-section>h2{font-size:22px;line-height:32px;padding:16px 0 12px}.year-group{grid-template-columns:34px minmax(0,1fr);column-gap:12px;padding-top:20px}.year{font-size:12px;line-height:25px}.paper h3{font-size:17px;line-height:25px;letter-spacing:-.012em;margin-bottom:12px}.paper{padding-bottom:28px}.paper+.paper{padding-top:28px}.paper-links{font-size:12px;gap:8px 22px;margin-top:12px}.paper-links button{font-size:12px}.authors,.venue{font-size:12px;line-height:20px}footer{padding:20px 0 32px}dialog{padding:20px}}
+@media(min-width:1440px){.page{padding-top:64px}.profile{padding-top:24px}.bio{padding-bottom:60px}}
+@media(max-width:760px){:root{--gutter:0px}.page{width:calc(100% - 48px);padding-top:24px}.profile{padding-top:20px}.language-toggle{font-size:11px}h1{font-size:33px;line-height:1.25;letter-spacing:-.028em;margin-bottom:20px}.position{font-size:13px;line-height:22px}.affiliation{font-size:12px;line-height:20px}.profile-links{font-size:11px;gap:8px 22px;margin-top:14px;padding-top:12px}.email{flex-basis:100%}.bio{padding:28px 0 44px;max-width:none}.bio p{font-size:14px;line-height:25px;letter-spacing:0}.thesis-link{font-size:11px;margin-top:12px}.publications>h2,.cv-section>h2{font-size:22px;line-height:32px;padding:16px 0 12px}.year-group{grid-template-columns:34px minmax(0,1fr);column-gap:12px;padding-top:20px}.year{font-size:12px;line-height:25px}.paper h3{font-size:17px;line-height:25px;letter-spacing:-.012em;margin-bottom:12px}.paper{padding-bottom:28px}.paper+.paper{padding-top:28px}.paper-links{font-size:12px;gap:8px 22px;margin-top:12px}.paper-links button{font-size:12px}.authors,.venue{font-size:12px;line-height:20px}footer{padding:20px 0 32px}dialog{padding:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 /* Keep dates close to the entries they describe. */
