@@ -27,7 +27,11 @@ const disclosureDuration = 260;
 const chevronAnimations = new WeakMap();
 
 function animateChevron(indicator, frames, duration) {
-  const motion = indicator.animate(frames, { duration, easing: 'ease-in-out' });
+  // Ease each leg separately so the chevron slows at each change of direction.
+  const motion = indicator.animate(
+    frames.map(frame => ({ ...frame, easing: 'ease-in-out' })),
+    { duration }
+  );
   chevronAnimations.set(indicator, motion);
 }
 
@@ -37,12 +41,16 @@ function previewChevron(summary) {
   if (chevronAnimations.get(indicator)?.playState === 'running') return;
 
   const tilt = 'translateY(3px) rotate(-65deg)';
+  const rebound = 'translateY(1px) rotate(-25deg)';
   animateChevron(indicator, [
     { transform: 'none' },
-    { transform: tilt, offset: .44 },
-    { transform: tilt, offset: .56 },
+    { transform: tilt, offset: .27 },
+    { transform: tilt, offset: .34 },
+    { transform: rebound, offset: .5 },
+    { transform: tilt, offset: .66 },
+    { transform: tilt, offset: .73 },
     { transform: 'none' }
-  ], 440);
+  ], 720);
 }
 
 // On touch screens the first chevron can also hint at the interaction on arrival.
