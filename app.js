@@ -22,7 +22,7 @@ languageButton.addEventListener('click',() => setLanguage(language === 'en' ? 'z
 setLanguage(language);
 const citations = {
   sidecar: `@article{chen2026structure,
-  title = {A Structure-Informed Framework for Solving Time-Dependent Partial Differential Equations With Neural Networks},
+  title = {A Structure-Informed Framework for Solving Time-Dependent Partial Differential Equations with Neural Networks},
   author = {Chen, Gaohang and Ju, Lili and Qiao, Zhonghua},
   journal = {Numerical Methods for Partial Differential Equations},
   volume = {42},
@@ -42,7 +42,7 @@ const citations = {
   url = {https://arxiv.org/abs/2605.06203}
 }`,
   permutation: `@article{cai2025permutation,
-  title = {Neural networks trained by weight permutation are universal approximators},
+  title = {Neural Networks Trained by Weight Permutation Are Universal Approximators},
   author = {Cai, Yongqiang and Chen, Gaohang and Qiao, Zhonghua},
   journal = {Neural Networks},
   volume = {187},
@@ -51,7 +51,7 @@ const citations = {
   doi = {10.1016/j.neunet.2025.107277}
 }`,
   polymer: `@article{chen2021stress,
-  title = {The stress deformation response influenced by the chain rigidity for mesostructures in diblock copolymers},
+  title = {The Stress Deformation Response Influenced by the Chain Rigidity for Mesostructures in Diblock Copolymers},
   author = {Chen, Gaohang and Zhang, Hui and Lu, Teng and Jiang, Ying},
   journal = {Physical Chemistry Chemical Physics},
   volume = {23},

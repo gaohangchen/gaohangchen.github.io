@@ -22,8 +22,6 @@ h1{font:400 42px/1.2 var(--serif);letter-spacing:-.032em;margin:0 0 20px}
 .profile-links{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 24px;margin-top:20px;font-size:12px;line-height:20px}
 .profile-links a,.paper-links a,.paper-links button,.thesis-link{text-decoration-line:underline;text-decoration-thickness:1px;text-decoration-color:#bdcdd5;text-underline-offset:4px}
 .profile-links a:hover,.paper-links a:hover,.paper-links button:hover,.thesis-link:hover{text-decoration-color:currentColor}
-.bio{margin-top:32px;border-top:1px solid var(--line);padding:26px 0 52px;margin-left:var(--gutter);max-width:656px}
-.bio p{margin:0;font-size:15.5px;line-height:26px;letter-spacing:-.006em;text-wrap:pretty}
 .thesis-link{display:inline-block;font-size:12px;line-height:20px;margin-top:12px;color:var(--muted)}
 .publications{padding-bottom:0}
 .publications>h2,.cv-section>h2{font:400 26px/36px var(--serif);letter-spacing:-.025em;margin:0;padding:20px 0 14px var(--gutter);border-bottom:1px solid var(--rule)}
@@ -79,8 +77,8 @@ pre{font:11px/1.8 monospace;overflow:auto;white-space:pre-wrap;overflow-wrap:any
 .copy-button{font-size:12px;color:var(--blue);border-bottom:1px solid #bdcdd5;padding-bottom:2px}
 .status{position:fixed;bottom:22px;left:50%;transform:translate(-50%,8px);background:var(--ink);color:var(--paper);border-radius:2px;font-size:12px;padding:8px 17px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:30}
 .status.visible{opacity:1;transform:translate(-50%,0)}
-@media(min-width:1440px){.page{padding-top:64px}.profile{padding-top:24px}.bio{padding-bottom:60px}}
-@media(max-width:760px){:root{--gutter:0px}.page{width:calc(100% - 48px);padding-top:24px}.profile{padding-top:20px}.language-toggle{font-size:11px}h1{font-size:33px;line-height:1.25;letter-spacing:-.028em;margin-bottom:20px}.position{font-size:13px;line-height:22px}.affiliation{font-size:12px;line-height:20px}.profile-links{font-size:11px;gap:8px 22px;margin-top:16px}.email{flex-basis:100%}.bio{margin-top:26px;padding:20px 0 44px;max-width:none}.bio p{font-size:14px;line-height:25px;letter-spacing:0}.thesis-link{font-size:11px;margin-top:12px}.publications>h2,.cv-section>h2{font-size:22px;line-height:32px;padding:16px 0 12px}.year-group{grid-template-columns:34px minmax(0,1fr);column-gap:12px;padding-top:20px}.year{font-size:12px;line-height:25px}.paper h3{font-size:17px;line-height:25px;letter-spacing:-.012em;margin-bottom:12px}.paper{padding-bottom:28px}.paper+.paper{padding-top:28px}.paper-links{font-size:12px;gap:8px 22px;margin-top:12px}.paper-links button{font-size:12px}.authors,.venue{font-size:12px;line-height:20px}footer{padding:20px 0 32px}dialog{padding:20px}}
+@media(min-width:1440px){.page{padding-top:64px}.profile{padding-top:24px}}
+@media(max-width:760px){:root{--gutter:0px}.page{width:calc(100% - 48px);padding-top:24px}.profile{padding-top:20px}.language-toggle{font-size:11px}h1{font-size:33px;line-height:1.25;letter-spacing:-.028em;margin-bottom:20px}.position{font-size:13px;line-height:22px}.affiliation{font-size:12px;line-height:20px}.profile-links{font-size:11px;gap:8px 22px;margin-top:16px}.email{flex-basis:100%}.thesis-link{font-size:11px;margin-top:12px}.publications>h2,.cv-section>h2{font-size:22px;line-height:32px;padding:16px 0 12px}.year-group{grid-template-columns:34px minmax(0,1fr);column-gap:12px;padding-top:20px}.year{font-size:12px;line-height:25px}.paper h3{font-size:17px;line-height:25px;letter-spacing:-.012em;margin-bottom:12px}.paper{padding-bottom:28px}.paper+.paper{padding-top:28px}.paper-links{font-size:12px;gap:8px 22px;margin-top:12px}.paper-links button{font-size:12px}.authors,.venue{font-size:12px;line-height:20px}footer{padding:20px 0 32px}dialog{padding:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 /* Keep dates close to the entries they describe. */
@@ -107,7 +105,6 @@ pre{font:11px/1.8 monospace;overflow:auto;white-space:pre-wrap;overflow-wrap:any
    Original PNG unchanged; CSS brightness and opacity soften the scanned texture. */
 body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url('assets/rice-paper-atle-mo.png');background-size:500px 500px;filter:brightness(1.04);mix-blend-mode:multiply;opacity:.4}
 .page{position:relative;z-index:1}
-.bio .research-lead{font-size:21px;line-height:31px;font-weight:500;letter-spacing:-.018em;margin:0 0 16px;color:var(--ink)}
 .research-work{scroll-margin-top:28px;padding-bottom:36px}
 .research-work+.research-work{padding-top:36px}
 .paper .work-name{font-size:22px;line-height:30px;letter-spacing:-.02em;margin:0 0 5px;color:var(--blue)}
@@ -123,7 +120,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .industry-work .industry-work-name{font-size:18px;line-height:26px;font-weight:500}
 .project-partner{font-size:12px;line-height:20px;color:var(--muted);margin:4px 0 18px}
 .industry-work .story-row{grid-template-columns:76px minmax(0,1fr)}
-@media(max-width:760px){.bio .research-lead{font-size:19px;line-height:29px;margin-bottom:14px}.research-index{font-size:11px;gap:8px 17px;margin-top:18px}.paper .work-name{font-size:21px;line-height:28px}.work-deck{font-size:13px;line-height:22px;margin-bottom:18px}.story-row,.industry-work .story-row{grid-template-columns:1fr;row-gap:1px}.story-row dt{font-size:13px;line-height:23px;letter-spacing:0}.story-row dd{font-size:13px;line-height:23px}.work-story{gap:13px}.research-work{padding-bottom:30px}.research-work+.research-work{padding-top:30px}.research-work>.paper-links{margin-top:20px}.industry-work .industry-work-name{font-size:17px;line-height:25px}.project-partner{font-size:11px;line-height:20px;margin:3px 0 16px}}
+@media(max-width:760px){.research-index{font-size:11px;gap:8px 17px;margin-top:18px}.paper .work-name{font-size:21px;line-height:28px}.work-deck{font-size:13px;line-height:22px;margin-bottom:18px}.story-row,.industry-work .story-row{grid-template-columns:1fr;row-gap:1px}.story-row dt{font-size:13px;line-height:23px;letter-spacing:0}.story-row dd{font-size:13px;line-height:23px}.work-story{gap:13px}.research-work{padding-bottom:30px}.research-work+.research-work{padding-top:30px}.research-work>.paper-links{margin-top:20px}.industry-work .industry-work-name{font-size:17px;line-height:25px}.project-partner{font-size:11px;line-height:20px;margin:3px 0 16px}}
 
 /* Each paper is one disclosure: citation, research narrative and resource links. */
 .paper.research-work{padding-bottom:22px}
@@ -186,7 +183,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 /* Teaching and computing remain content subsections on the shared left edge. */
 .practice-content{margin-left:var(--gutter);max-width:710px;padding:24px 0 32px;display:grid;gap:24px}
 .practice-item h3{font-size:16px;line-height:24px;font-weight:500;letter-spacing:-.012em;margin:0 0 5px}
-.practice-item .cv-copy{color:var(--ink);margin:0}
+.practice-content .cv-copy{color:var(--ink);margin:0}
 @media(max-width:760px){.practice-content{padding:24px 0 28px;gap:22px}.practice-item h3{font-size:15px;line-height:23px}}
 
 @media(max-width:380px){.profile-heading h1{font-size:clamp(26px,8.3vw,33px)}}
